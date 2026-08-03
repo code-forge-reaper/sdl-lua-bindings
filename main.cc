@@ -1,3 +1,5 @@
+#include <SDL3/SDL_timer.h>
+#include <SDL3/SDL_version.h>
 #define CREATE_STRING_BUILDER
 #include "../libs/lua_ffi.hpp"
 #include "../libs/string_builder.h"
@@ -60,7 +62,9 @@ extern "C" int luaopen_sdl(lua_State *l) {
   sb_destroy(sb);
   // lua_pushcfunction(l, SD_Delay);
   // lua_setglobal(l, "SDL_Delay");
-  LUA_DEF_G("SDL_Delay", cfunction, SD_Delay, l);
+  LUA_DEF_G("SDL_Tick", cfunction, SD_Delay, l);
   LUA_DEF_G("SDL_FrameTime", cfunction, SD_FrameTime, l);
+  atexit(SDL_Quit);
+
   return 0;
 }

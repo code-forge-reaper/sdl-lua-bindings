@@ -19,20 +19,20 @@ lfn Win_new(lua_State *l) {
   self->window = SDL_CreateWindow(str, w, h, 0);
   self->render = SDL_CreateRenderer(self->window, NULL);
   // pushPtr<Win>(l, self);
-  pushPtrWithMeta<Win>(l, self, "Win");
+  pushPtrWithMeta<Win>(l, self, "Win", false);
 
   return 1;
 }
 
 // window:flip()
 lfn Win_flip(lua_State *l) {
-  Win *self = getPtr<Win>(l, 1);
+  Win *self = getPtr<Win>(l, 1, "Win");
   SDL_RenderPresent(self->render);
   return 0;
 }
 
 lfn Win_poll(lua_State *l) {
-  Win *self = getPtr<Win>(l, 1);
+  Win *self = getPtr<Win>(l, 1, "Win");
   lua_newtable(l);
   SDL_Event ev;
   int index = 1;
@@ -56,9 +56,9 @@ lfn Win_poll(lua_State *l) {
 }
 
 lfn Win_del(lua_State *l) {
-  Win *self = getPtr<Win>(l, 1);
-  SDL_DestroyWindow(self->window);
+  Win *self = getPtr<Win>(l, 1, "Win");
   SDL_DestroyRenderer(self->render);
+  SDL_DestroyWindow(self->window);
   delete self;
   return 0;
 }

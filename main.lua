@@ -32,5 +32,5 @@ while running do
 
 	win:flip()
 
-	SDL_Delay(60)
+	SDL_Tick(60)
 end

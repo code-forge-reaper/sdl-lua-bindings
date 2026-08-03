@@ -14,10 +14,10 @@ lfn Drawer_del(lua_State *l);
 
 #ifdef DRAWER_SETUP
 lfn Drawer_new(lua_State *l) {
-  Win *win = getPtr<Win>(l, 1); // first arg: the Win
+  Win *win = getPtr<Win>(l, 1, "Win"); // first arg: the Win
   Drawer *d = new Drawer;
   d->render = win->render;
-  pushPtrWithMeta<Drawer>(l, d, "Drawer");
+  pushPtrWithMeta<Drawer>(l, d, "Drawer", false);
   return 1;
 }
 SDL_Color getColor(lua_State *L, int index) {
@@ -27,7 +27,7 @@ SDL_Color getColor(lua_State *L, int index) {
 }
 
 lfn Drawer_clear(lua_State *l) {
-  Drawer *self = getPtr<Drawer>(l, 1);
+  Drawer *self = getPtr<Drawer>(l, 1, "Drawer");
   SDL_Color c = getColor(l, 2);
   SDL_SetRenderDrawColor(self->render, c.r, c.g, c.b, c.a);
   SDL_RenderClear(self->render);
@@ -35,7 +35,7 @@ lfn Drawer_clear(lua_State *l) {
 }
 
 lfn Drawer_draw_rect(lua_State *l) {
-  Drawer *self = getPtr<Drawer>(l, 1);
+  Drawer *self = getPtr<Drawer>(l, 1, "Drawer");
   float x = luaL_checknumber(l, 2);
   float y = luaL_checknumber(l, 3);
   float w = luaL_checknumber(l, 4);
@@ -49,7 +49,7 @@ lfn Drawer_draw_rect(lua_State *l) {
 }
 
 lfn Drawer_del(lua_State *l) {
-  Drawer *self = getPtr<Drawer>(l, 1);
+  Drawer *self = getPtr<Drawer>(l, 1, "Drawer");
   // the renderer is owned by window, so we don't need to destroy it
   delete self;
   return 0;
